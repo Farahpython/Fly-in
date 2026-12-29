@@ -4,10 +4,10 @@ class Graph:
         self.connections: list = connections
 
 class Hub:
-    def __init__(self, name, color, coordinates, zone_type, max_drones) -> None:
+    def __init__(self, name, coordinates, color, zone_type, max_drones) -> None:
         self.name = name
-        self.color = color
         self.coordinates = coordinates
+        self.color = color
         self.zone_type = zone_type
         self.max_drones = max_drones
     def get_movement_cost(self) -> int | None:
