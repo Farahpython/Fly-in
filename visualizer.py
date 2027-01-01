@@ -5,8 +5,7 @@ pygame.init()
 
 WIDTH, HEIGHT = 1280, 720
 LABELS = ["START", "EXIT"]
-YELLOW = (255, 220, 80)
-DARK_BLUE = (15, 30, 50)
+DARK_BLUE = (70,130,180)
 DARK = (10, 10, 15)
 WHITE = (255, 255, 255)
 BUTTON_W = 250
@@ -35,16 +34,16 @@ def draw_menu(screen: pygame.Surface,
         choice: the index of the currently selected button
     """
     screen.blit(background, (0, 0))
-    titlet = title_font.render("FLY-IN: ", True, YELLOW)
+    titlet = title_font.render("FLY-IN:A", True, WHITE)
     screen.blit(titlet, titlet.get_rect(center=(WIDTH // 2, 78)))
-    title = title_font.render("DRONE ROUTING", True, YELLOW)
+    title = title_font.render("DRONE ROUTING", True, WHITE)
     screen.blit(title, title.get_rect(center=(WIDTH // 2, 180)))
-    titlem = title_font.render("SYSTEM", True, YELLOW)
+    titlem = title_font.render("SYSTEM", True, WHITE)
     screen.blit(titlem, titlem.get_rect(center=(WIDTH // 2, 282)))
     for i, label in enumerate(LABELS):
         rect = button_rect(i)
         selected = i == choice
-        color = YELLOW if selected else DARK_BLUE
+        color = WHITE if selected else DARK_BLUE
         pygame.draw.rect(screen, color, rect, border_radius=12)
         text_color = DARK if selected else WHITE
         text = label_font.render(label, True, text_color)
@@ -60,7 +59,7 @@ def run_menu(screen: pygame.Surface, background: pygame.Surface) -> int:
         The index of the chosen button in LABELS
     """
     clock = pygame.time.Clock()
-    title_font = pygame.font.Font("graphics/font.ttf", 90)
+    title_font = pygame.font.Font("graphics/font.ttf", 70)
     label_font = pygame.font.Font("graphics/font.ttf", 18)
     choice = 0
 
